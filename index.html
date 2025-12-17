@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Computer Networks Lab Manual</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background: #f5f7fa;
+    line-height: 1.6;
+}
+h1, h2 {
+    color: #2c3e50;
+}
+section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+pre {
+    background: #1e1e1e;
+    color: #dcdcdc;
+    padding: 15px;
+    overflow-x: auto;
+    border-radius: 6px;
+}
+.output {
+    background: #eef2f3;
+    color: #000;
+}
+</style>
+</head>
+<body>
+
+<h1>Computer Networks Laboratory Manual</h1>
+
+<section>
+<h2>Program 1: Sliding Window Protocol</h2>
+
+<b>Aim:</b>
+<p>To simulate the Sliding Window Protocol.</p>
+
+<b>Description:</b>
+<p>The sliding window protocol allows transmission of multiple frames before waiting for acknowledgement, improving network efficiency.</p>
+
+<b>Source Code:</b>
+<pre>
+#include 'stdio.h'
+
+int main() {
+    int w, f, i, frames[50];
+
+    printf("Enter window size: ");
+    scanf("%d", &w);
+
+    printf("\nEnter number of frames to transmit: ");
+    scanf("%d", &f);
+
+    printf("\nEnter %d frames: ", f);
+    for (i = 1; i <= f; i++)
+        scanf("%d", &frames[i]);
+
+    printf("\nWith sliding window protocol the frames will be sent in the following manner (assuming no corruption of frames)\n\n");
+    printf("After sending %d frames at each stage sender waits for acknowledgement sent by the receiver\n\n", w);
+
+    for (i = 1; i <= f; i++) {
+        printf("%d", frames[i]);
+
+        if (i % w == 0)
+            printf("\nAcknowledgement of above frames sent is received by sender\n\n");
+        else
+            printf(" ");
+    }
+
+    if (f % w != 0)
+        printf("\nAcknowledgement of above frames sent is received by sender\n");
+
+    return 0;
+}
+
+</pre>
+
+<b>Output:</b>
+<pre class="output">
+Enter window size: 3
+Enter number of frames to transmit: 5
+Enter 5 frames: 12 5 89 4 6
+With sliding window protocol the frames will be sent in the following manner (assuming no corruption of frames)
+After sending 3 frames at each stage sender waits for acknowledgement sent by the receiver
+12 5 89
+Acknowledgement of above frames sent is received by sender
+4 6
+Acknowledgement of above frames sent is received by sender
+
+</pre>
+</section>
+
+<section>
+<h2>Program 2: Dijkstra’s Algorithm</h2>
+
+<b>Aim:</b>
+<p>To find the shortest path from a source node to all other nodes.</p>
+
+<b>Description:</b>
+<p>Dijkstra’s algorithm calculates shortest paths in a weighted graph with non-negative weights.</p>
+
+<b>Source Code:</b>
+<pre>
+#include 'stdio.h'
+#define I 9999
+#define M 10
+
+void dijkstra(int G[M][M], int n, int start) {
+    int cost[M][M], dist[M], pred[M], visited[M] = {0};
+    int i, j, count, min, next;
+
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++)
+            cost[i][j] = (G[i][j] == 0) ? I : G[i][j]; 
+        dist[i] = cost[start][i];
+        pred[i] = start;
+    }
+    
+    dist[start] = 0;
+    visited[start] = 1;
+
+    for (count = 1; count < n - 1; count++) {
+        min = I;
+        for (i = 0; i < n; i++)
+            if (dist[i] < min && !visited[i]) { min = dist[i]; next = i; }
+
+        visited[next] = 1;
+        
+        for (i = 0; i < n; i++)
+            if (!visited[i] && (min + cost[next][i] < dist[i])) {
+                dist[i] = min + cost[next][i];
+                pred[i] = next;
+            }
+    }
+
+    for (i = 0; i < n; i++) {
+        if (i != start) {
+            printf("\nDistance of node %d = %d\nPath = %d", i, dist[i], i);
+            j = i;
+            do { j = pred[j]; printf("<-%d", j); } while (j != start);
+        }
+    }
+}
+
+int main() {
+    int G[M][M], i, j, n, u;
+    printf("Enter no. of vertices: "); 
+    scanf("%d", &n);
+    printf("\nEnter the adjacency matrix:\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++) scanf("%d", &G[i][j]);
+    
+    printf("\nEnter the starting node: ");
+    scanf("%d", &u);
+    dijkstra(G, n, u);
+    return 0;
+}
+</pre>
+
+<b>Output:</b>
+<pre class="output">
+Enter no. of vertices: 3
+
+Enter the adjacency matrix:
+1 0 0
+0 1 0
+0 0 1
+
+Enter the starting node: 2
+
+Distance of node 0 = 0
+Path = 0<-2
+Distance of node 1 = 0
+Path = 1<-2
+
+</pre>
+</section>
+
+</body>
+</html>
